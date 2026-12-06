@@ -1,16 +1,61 @@
+# Bytecode
 __pycache__/
 *.py[cod]
-*.egg-info/
-.eggs/
-dist/
+*$py.class
+*.so
+
+# Packaging
+.Python
 build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-wheel-metadata/
+MANIFEST
+
+# Virtual environments and secrets
 .venv/
 venv/
+env/
+ENV/
+.env
+.env.*
+
+# Tests and type checkers
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+coverage.xml
+*.cover
+
+# Editors and operating system files
 .DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local queue storage
 data/
 *.log
-.coverage
-htmlcov/
+
+# Archives
+*.zip
