@@ -1,0 +1,19 @@
+queue("jobs.dlq", durable=True, max_length=1000)
+queue(
+    "jobs",
+    dead_letter="jobs.dlq",
+    max_deliveries=5,
+    retry_delay_ms=seconds(5),
+    retry_multiplier=2,
+    retry_max_delay_ms=minutes(2),
+    max_length=10000,
+    message_ttl_ms=hours(24),
+)
+group(
+    "workers",
+    queue="jobs",
+    prefetch=16,
+    visibility_timeout_ms=seconds(30),
+    max_inflight=32,
+)
+producer("app", queue="jobs", content_type="application/json")
